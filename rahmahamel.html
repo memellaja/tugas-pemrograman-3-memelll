@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tugas p3 pemrograman</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #ffd6e7, #fff);
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 100px;
+            color: #ff69b4;
+            transition: 0.5s;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            border: none;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #ff1493;
+        }
+
+        /* bunga jatuh */
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="judul">Klik tombol ya 💕</h1>
+    <button id="btn">Klik Aku 🌸</button>
+
+    <script>
+        let judul = document.getElementById("judul");
+        let tombol = document.getElementById("btn");
+
+        tombol.addEventListener("click", function() {
+            judul.innerHTML = "Berhasil 💖";
+            judul.style.color = "green";
+
+            // bikin bunga jatuh
+            for (let i = 0; i < 20; i++) {
+                let bunga = document.createElement("div");
+                bunga.classList.add("flower");
+                bunga.innerHTML = "🌸";
+
+                bunga.style.left = Math.random() * 100 + "vw";
+                bunga.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(bunga);
+
+                setTimeout(() => {
+                    bunga.remove();
+                }, 5000);
+            }
+        });
+    </script>
+
+</body>
+</html>
